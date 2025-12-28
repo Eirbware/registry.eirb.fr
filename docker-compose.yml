@@ -1,0 +1,23 @@
+services:
+  zot:
+    image: ghcr.io/project-zot/zot:latest
+    container_name: www-registry
+    command: ["serve", "/etc/zot/config.yaml"]
+    volumes:
+      - ${CONFIG_DIR}/config.yaml:/etc/zot/config.yaml:ro
+      - zot-data:/var/lib/zot
+    restart: unless-stopped
+
+  zot-proxy:
+    image: ghcr.io/usa-reddragon/zot-docker-proxy:latest
+    container_name: www-registry-proxy
+    ports:
+      - ${WEB_PORT:-8080}:8080
+    environment:
+      - SECRET=${PROXY_SECRET}
+      - ZOT_URL=http://www-registry:5000
+      - MY_URL=${WEBSITE_URL}
+    restart: unless-stopped
+
+volumes:
+  zot-data:
