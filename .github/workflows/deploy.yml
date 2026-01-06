@@ -1,0 +1,14 @@
+name: Build and push docker image
+
+on: 
+  push:
+    branches : [ "master" ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  deploy:
+    uses: Eirbware/.github/.github/workflows/deploy-stack.yml@master
+    # portainer_stack_webhook must be defined
+    secrets: inherit
